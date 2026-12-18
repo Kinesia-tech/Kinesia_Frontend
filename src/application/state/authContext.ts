@@ -2,7 +2,9 @@ import { createContext, useContext } from 'react'
 import type {
   AppUser,
   LoginCredentials,
+  ProfileUpdatePayload,
   RegisterPayload,
+  StudentPreferences,
   WorkspaceRole,
 } from '@/domain/entities/user'
 import type { Result } from '@/shared/types/result'
@@ -10,11 +12,14 @@ import type { Result } from '@/shared/types/result'
 export interface AuthContextValue {
   user: AppUser | null
   showWelcome: boolean
+  preferences: StudentPreferences
   login: (credentials: LoginCredentials) => Promise<Result<AppUser, string>>
   register: (payload: RegisterPayload) => Promise<Result<AppUser, string>>
   enterDemo: (role: WorkspaceRole) => AppUser
   logout: () => void
   dismissWelcome: () => void
+  updateProfile: (payload: ProfileUpdatePayload) => void
+  updatePreferences: (partial: Partial<StudentPreferences>) => void
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)

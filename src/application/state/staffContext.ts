@@ -12,7 +12,9 @@ export interface StaffContextValue {
   records: StaffRecord[]
   createRecord: (input: CreateStaffRecordInput) => { ok: boolean; message: string }
   linkTeacherToSchool: (teacherCode: string, schoolCode: string) => { ok: boolean; message: string }
+  unlinkTeacherFromSchool: (teacherCode: string) => { ok: boolean; message: string }
   linkStudentToCourse: (studentCode: string, courseCode: string) => { ok: boolean; message: string }
+  leaveCourse: (studentCode: string, courseCode: string) => { ok: boolean; message: string }
   toggleRecordStatus: (code: string) => string
   deleteRecord: (code: string) => string
 }

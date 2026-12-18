@@ -47,4 +47,107 @@ describe('Kinesia SPA Routing', () => {
     renderAtRoute('/ruta-inexistente')
     expect(await screen.findByRole('heading', { name: /Esta página no existe/i })).toBeInTheDocument()
   })
+
+  it('renders the student profile view when a student session is active', async () => {
+    window.localStorage.setItem(
+      'kinesia:v1:session',
+      JSON.stringify({
+        user: {
+          id: 'demo-student',
+          name: 'Alex Rivera',
+          email: 'student@demo.kinesia.co',
+          role: 'student',
+          level: 'basic',
+          code: 'KIN-8492A',
+          isDemo: true,
+        },
+        showWelcome: false,
+      }),
+    )
+
+    renderAtRoute('/student/profile')
+
+    expect(await screen.findByRole('heading', { name: /Mi perfil/i })).toBeInTheDocument()
+    expect(screen.getByText('KIN-8492A')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Resumen de progreso/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Acciones de cuenta/i })).toBeInTheDocument()
+  })
+
+  it('renders the teacher profile view when a teacher session is active', async () => {
+    window.localStorage.setItem(
+      'kinesia:v1:session',
+      JSON.stringify({
+        user: {
+          id: 'demo-teacher',
+          name: 'Mariana Torres',
+          email: 'profesor@demo.kinesia.co',
+          role: 'teacher',
+          level: 'advanced',
+          code: 'KIN-P284A',
+          isDemo: true,
+        },
+        showWelcome: false,
+      }),
+    )
+
+    renderAtRoute('/teacher/profile')
+
+    expect(await screen.findByRole('heading', { name: /Mi perfil/i })).toBeInTheDocument()
+    expect(screen.getByText('KIN-P284A')).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: /Resumen de actividad docente/i }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Acciones de cuenta/i })).toBeInTheDocument()
+  })
+
+  it('renders the institution profile view with a read-only school name', async () => {
+    window.localStorage.setItem(
+      'kinesia:v1:session',
+      JSON.stringify({
+        user: {
+          id: 'demo-institution',
+          name: 'Colegio Horizonte',
+          email: 'institucion@demo.kinesia.co',
+          role: 'institution',
+          level: 'advanced',
+          code: 'COL-3812',
+          isDemo: true,
+        },
+        showWelcome: false,
+      }),
+    )
+
+    renderAtRoute('/institution/profile')
+
+    expect(await screen.findByRole('heading', { name: /Mi perfil/i })).toBeInTheDocument()
+    expect(screen.getByText('COL-3812')).toBeInTheDocument()
+    expect(screen.getByText(/Solo lectura/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Resumen de la institución/i })).toBeInTheDocument()
+  })
+
+  it('renders the admin profile view without self-deletion', async () => {
+    window.localStorage.setItem(
+      'kinesia:v1:session',
+      JSON.stringify({
+        user: {
+          id: 'demo-admin',
+          name: 'Administrador KINESIA',
+          email: 'admin@demo.kinesia.co',
+          role: 'admin',
+          level: 'advanced',
+          code: 'ADM-0001',
+          isDemo: true,
+        },
+        showWelcome: false,
+      }),
+    )
+
+    renderAtRoute('/admin/profile')
+
+    expect(await screen.findByRole('heading', { name: /Mi perfil/i })).toBeInTheDocument()
+    expect(screen.getByText(/Alcance de permisos/i)).toBeInTheDocument()
+    expect(screen.queryByText('ADM-0001')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Seguridad de la cuenta/i })).toBeInTheDocument()
+    expect(screen.queryByText(/Solicitar eliminación de cuenta/i)).not.toBeInTheDocument()
+  })
 })

@@ -1,5 +1,10 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import type { BadgeTone, IconName } from '@/domain/entities/course'
+import {
+  LegalInfoDialog,
+  type LegalDocumentType,
+} from '@/presentation/components/common/LegalInfoDialog'
 import { BrandLogo } from '@/presentation/components/ui/BrandLogo'
 import { Icon } from '@/presentation/components/ui/Icon'
 import { KinoIllustration } from '@/presentation/components/ui/KinoIllustration'
@@ -75,6 +80,8 @@ const AUDIENCES: readonly AudienceItem[] = [
  * Portada pública de KINESIA fiel al diseño exportado de Figma.
  */
 export function LandingPage() {
+  const [legalDialog, setLegalDialog] = useState<LegalDocumentType | null>(null)
+
   return (
     <div className="min-h-screen bg-white font-sans text-slate-800">
       <a href="#main-content" className="skip-link">
@@ -332,11 +339,33 @@ export function LandingPage() {
         </div>
 
         <div className="border-t border-white/20">
-          <div className={`${PAGE_WRAP_CLASS} py-5 text-sm text-slate-200`}>
-            KINESIA · Lengua de Señas Colombiana
+          <div
+            className={`${PAGE_WRAP_CLASS} flex flex-wrap items-center justify-between gap-4 py-5 text-sm text-slate-200`}
+          >
+            <span>KINESIA · Lengua de Señas Colombiana</span>
+            <div className="flex flex-wrap items-center gap-5">
+              <button
+                type="button"
+                className="text-sm text-slate-200 underline-offset-4 hover:text-white hover:underline"
+                onClick={() => setLegalDialog('terms')}
+              >
+                Términos y Condiciones
+              </button>
+              <button
+                type="button"
+                className="text-sm text-slate-200 underline-offset-4 hover:text-white hover:underline"
+                onClick={() => setLegalDialog('privacy')}
+              >
+                Política de Privacidad
+              </button>
+            </div>
           </div>
         </div>
       </footer>
+
+      {legalDialog ? (
+        <LegalInfoDialog documentType={legalDialog} onClose={() => setLegalDialog(null)} />
+      ) : null}
     </div>
   )
 }

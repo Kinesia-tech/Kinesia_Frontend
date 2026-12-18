@@ -105,18 +105,21 @@ Patrón adoptado: **Layered Architecture (Arquitectura por Capas)** con alias `@
 | `/student/courses/:courseId` | Rol `student` | `CourseDetailPage` (Actividades del curso) |
 | `/student/games` | Rol `student` | `GamesPage` (Selección de juegos) |
 | `/student/games/:gameId` | Rol `student` | `GamePlayPage` (`memory`, `choice`, `spelling`) |
-| `/student/alphabet` | Rol `student` | `AlphabetPage` (Abecedario LSC 27 letras) |
+| `/student/alphabet` | Rol `student` | `AlphabetPage` (**Diccionario LSC**: 27 letras + saludos, buscador y filtros `Todas`/`Vocales`/`Abecedario`/`Saludos`) |
 | `/student/camera` / `/student/camera/:letter` | Rol `student` | `CameraPracticePage` (Práctica guiada con cámara) |
-| `/student/profile` | Rol `student` | `ProfilePage` (Código único e historial) |
+| `/student/profile` | Rol `student` | `ProfilePage` (Identidad/código/clases, progreso por nivel y acciones de cuenta en modales) |
 | `/teacher/courses` | Rol `teacher` | `TeacherCoursesPage` (Mis Salas/Cursos) |
 | `/teacher/progress` | Rol `teacher` | `TeacherProgressPage` (Progreso General) |
 | `/teacher/students` | Rol `teacher` | `TeacherStudentsPage` (Estudiantes por sala) |
+| `/teacher/profile` | Rol `teacher` | `TeacherProfilePage` (Identidad/código docente/institución, resumen de salas y acciones de cuenta) |
 | `/institution/overview` | Rol `institution` | `InstitutionOverviewPage` (Resumen) |
 | `/institution/teachers` | Rol `institution` | `InstitutionTeachersPage` (Profesores y cursos) |
 | `/institution/manage-teachers` | Rol `institution` | `InstitutionManageTeachersPage` (Crear/Vincular) |
+| `/institution/profile` | Rol `institution` | `InstitutionProfilePage` (Identidad con nombre bloqueado, código, resumen y acciones de cuenta) |
 | `/admin/overview` | Rol `admin` | `AdminOverviewPage` (Panel Global) |
 | `/admin/institutions` | Rol `admin` | `AdminInstitutionsPage` (Colegios e Instituciones) |
 | `/admin/accounts` | Rol `admin` | `AdminAccountsPage` (Cuentas y Estudiantes) |
+| `/admin/profile` | Rol `admin` | `AdminProfilePage` (Identidad administrativa, resumen global y cuenta protegida sin autoeliminación) |
 | `*` | Cualquiera | `NotFoundPage` (404 con Kino) |
 
 ### Estándares SPA
@@ -148,3 +151,20 @@ Patrón adoptado: **Layered Architecture (Arquitectura por Capas)** con alias `@
 - Copia de assets oficiales de Figma (`public/kinesia/*.webp` y `public/favicon.svg`) y configuración de tokens Tailwind CSS v4 en `src/app/styles/index.css`.
 - Implementación fiel 1:1 de todas las pantallas de Figma distribuidas en **Layered Architecture** y conectadas con rutas SPA reales (públicas, Estudiante, Profesor, Institución, Administrador global y 404).
 - Rediseño del modal de bienvenida (`WelcomeDialog.tsx`) sin caja ni fondo detrás del oso, usando el GIF Full HD transparente (`public/kinesia/kino-welcome.gif`) ocupando ~90% de pantalla y título «Bienvenido a KINESIA».
+
+### 2026-12-18
+- Rediseño de **Mi perfil (Estudiante / Independiente)** en `src/presentation/pages/student/ProfilePage.tsx` con 3 bloques verticales limpios:
+  1. **Identidad y vinculación:** avatar, nombre visible, estado (`Independiente` / `Vinculado`), botón **Editar perfil** (modal `EditProfileDialog.tsx` con foto, **Nombre** y **Apellido** por separado), código de estudiante con botón copiar y explicación, institución/profesor/clases actuales y salida de clase con confirmación.
+  2. **Resumen de progreso ligero:** porcentaje general y avance por nivel (`Básico`, `Intermedio`, `Avanzado`, ~100 palabras), señas practicadas, racha y último juego realizado.
+  3. **Acciones de cuenta:** solicitud de eliminación de cuenta/datos en modal (`AccountDeletionDialog.tsx`) y botón **Cerrar sesión** visible solo cuando la barra lateral está oculta (`lg:hidden`).
+- Traslado de **Términos y Condiciones** y **Política de Privacidad** (`LegalInfoDialog.tsx`) al footer de `LandingPage.tsx`.
+- Rediseño de **Juegos didácticos** (`src/presentation/pages/student/GamesPage.tsx`) con banner destacado *Reto diario con Kino* (`¡Hoy toca la letra K!`) y tarjetas interactivas para los 4 juegos (*Memoria LSC*, *Adivina la seña*, *Deletreo rápido* e *Imita el modelo*) con íconos temáticos y duración (sin sistema de XP).
+- Actualización de íconos coherentes y estado activo tipo píldora azul en la navegación de `StudentLayout.tsx` (`home`, `graduation`, `gamepad`, `book`, `user`).
+- Reconstrucción interactiva de los 3 minijuegos en `src/presentation/components/games/` con ilustraciones vectoriales de señas (`SignHandSvg.tsx`), cabecera común con temporizador y botón cerrar (`GameArenaHeader.tsx`):
+  - **Memoria LSC** (`MemoryGameView.tsx`): tablero 4×3 de 6 parejas (señas + letras/expresiones), cartas azul/menta y contador de parejas e intentos.
+  - **Adivina la seña** (`GuessSignGameView.tsx`): 8 preguntas con seña ilustrada, botón *Pista de Kino*, aciertos, racha y grilla 2×2.
+  - **Deletreo rápido** (`FastSpellingGameView.tsx`): 5 palabras en señas con tarjetas de ranuras y teclado táctil de letras en orden.
+- Rediseño de **Diccionario LSC** (`AlphabetPage.tsx` y `LSC_DICTIONARY_ENTRIES` en `course.ts`) con contador de señas practicadas, buscador en píldora, filtros segmentados (`Todas`, `Vocales`, `Abecedario`, `Saludos`) y tarjetas con señas ilustradas (`SignHandSvg` / `KinoIllustration`).
+- Creación de **Mi perfil para el rol Profesor** (`/teacher/profile`, `TeacherProfilePage.tsx`) con identidad y código docente (`KIN-P284A`), vinculación/desvinculación institucional (`unlinkTeacherFromSchool`), resumen de salas y estudiantes, modales de edición (`EditProfileDialog`) y eliminación (`AccountDeletionDialog`), y actualización de `StaffLayout.tsx` con píldora azul activa e íconos coherentes.
+- Creación de **Mi perfil para el rol Institución** (`/institution/profile`, `InstitutionProfilePage.tsx`) con código institucional (`COL-3812`), nombre oficial del colegio bloqueado (solo lectura, con modal `EditInstitutionProfileDialog.tsx` que permite cambiar solo la foto/logo), resumen institucional y acciones de cuenta.
+- Creación de **Mi perfil para el rol Administrador global** (`/admin/profile`, `AdminProfilePage.tsx`) con identidad editable (foto, nombre y apellido en `EditProfileDialog`), sin código de vinculación, resumen rápido de plataforma y cuenta administrativa protegida sin autoeliminación.

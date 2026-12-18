@@ -77,6 +77,28 @@ export function StaffProvider({ repository, children }: StaffProviderProps) {
     [records, updateRecords],
   )
 
+  const unlinkTeacherFromSchool = useCallback(
+    (teacherCode: string) => {
+      const normalizedCode = teacherCode.trim().toUpperCase()
+      const teacher = records.find(
+        (item) => item.code === normalizedCode && item.kind === 'Profesor',
+      )
+
+      if (!teacher || !teacher.school) {
+        return { ok: false, message: 'No estás vinculado a ninguna institución.' }
+      }
+
+      updateRecords((previous) =>
+        previous.map((item) =>
+          item.code === normalizedCode ? { ...item, school: undefined } : item,
+        ),
+      )
+
+      return { ok: true, message: 'Te desvinculaste de la institución en la demo.' }
+    },
+    [records, updateRecords],
+  )
+
   const linkStudentToCourse = useCallback(
     (rawCode: string, courseCode: string) => {
       const normalizedCode = rawCode.trim().toUpperCase()
@@ -104,6 +126,29 @@ export function StaffProvider({ repository, children }: StaffProviderProps) {
       )
 
       return { ok: true, message: `${student.name} se vinculó en la demo.` }
+    },
+    [records, updateRecords],
+  )
+
+  const leaveCourse = useCallback(
+    (studentCode: string, courseCode: string) => {
+      const course = records.find((item) => item.code === courseCode && item.kind === 'Curso')
+      if (!course || !course.students?.includes(studentCode)) {
+        return { ok: false, message: 'No estás inscrito en esa clase.' }
+      }
+
+      updateRecords((previous) =>
+        previous.map((item) =>
+          item.code === courseCode
+            ? {
+                ...item,
+                students: (item.students ?? []).filter((code) => code !== studentCode),
+              }
+            : item,
+        ),
+      )
+
+      return { ok: true, message: `Saliste de la clase «${course.name}».` }
     },
     [records, updateRecords],
   )
@@ -149,7 +194,9 @@ export function StaffProvider({ repository, children }: StaffProviderProps) {
       records,
       createRecord,
       linkTeacherToSchool,
+      unlinkTeacherFromSchool,
       linkStudentToCourse,
+      leaveCourse,
       toggleRecordStatus,
       deleteRecord,
     }),
@@ -157,7 +204,9 @@ export function StaffProvider({ repository, children }: StaffProviderProps) {
       records,
       createRecord,
       linkTeacherToSchool,
+      unlinkTeacherFromSchool,
       linkStudentToCourse,
+      leaveCourse,
       toggleRecordStatus,
       deleteRecord,
     ],

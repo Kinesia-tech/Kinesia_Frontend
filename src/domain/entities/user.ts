@@ -7,6 +7,20 @@ export type WorkspaceRole = 'student' | 'teacher' | 'institution' | 'admin'
 
 export type LearningLevel = 'basic' | 'intermediate' | 'advanced'
 
+export type VideoPlaybackSpeed = 0.5 | 0.75 | 1 | 1.25
+
+export interface StudentPreferences {
+  subtitlesEnabled: boolean
+  videoSpeed: VideoPlaybackSpeed
+  cameraConsentAccepted: boolean
+  cameraConsentDate: string | null
+}
+
+export interface ProfileUpdatePayload {
+  name: string
+  avatarUrl?: string
+}
+
 export interface AppUser {
   id: string
   name: string
@@ -15,6 +29,7 @@ export interface AppUser {
   level: LearningLevel
   code: string
   isDemo: boolean
+  avatarUrl?: string
 }
 
 export interface AuthSession {

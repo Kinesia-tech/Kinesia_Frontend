@@ -74,6 +74,11 @@ const TeacherStudentsPage = lazy(() =>
     default: module.TeacherStudentsPage,
   })),
 )
+const TeacherProfilePage = lazy(() =>
+  import('@/presentation/pages/staff/TeacherProfilePage').then((module) => ({
+    default: module.TeacherProfilePage,
+  })),
+)
 
 // Páginas del rol Institución
 const InstitutionOverviewPage = lazy(() =>
@@ -91,6 +96,11 @@ const InstitutionManageTeachersPage = lazy(() =>
     default: module.InstitutionManageTeachersPage,
   })),
 )
+const InstitutionProfilePage = lazy(() =>
+  import('@/presentation/pages/staff/InstitutionProfilePage').then((module) => ({
+    default: module.InstitutionProfilePage,
+  })),
+)
 
 // Páginas del rol Administrador global
 const AdminOverviewPage = lazy(() =>
@@ -106,6 +116,11 @@ const AdminInstitutionsPage = lazy(() =>
 const AdminAccountsPage = lazy(() =>
   import('@/presentation/pages/staff/AdminAccountsPage').then((module) => ({
     default: module.AdminAccountsPage,
+  })),
+)
+const AdminProfilePage = lazy(() =>
+  import('@/presentation/pages/staff/AdminProfilePage').then((module) => ({
+    default: module.AdminProfilePage,
   })),
 )
 
@@ -155,6 +170,7 @@ export function AppRouter() {
           <Route path="courses" element={<TeacherCoursesPage />} />
           <Route path="progress" element={<TeacherProgressPage />} />
           <Route path="students" element={<TeacherStudentsPage />} />
+          <Route path="profile" element={<TeacherProfilePage />} />
         </Route>
 
         {/* Espacio Institución */}
@@ -170,6 +186,7 @@ export function AppRouter() {
           <Route path="overview" element={<InstitutionOverviewPage />} />
           <Route path="teachers" element={<InstitutionTeachersPage />} />
           <Route path="manage-teachers" element={<InstitutionManageTeachersPage />} />
+          <Route path="profile" element={<InstitutionProfilePage />} />
         </Route>
 
         {/* Espacio Administrador global */}
@@ -185,6 +202,7 @@ export function AppRouter() {
           <Route path="overview" element={<AdminOverviewPage />} />
           <Route path="institutions" element={<AdminInstitutionsPage />} />
           <Route path="accounts" element={<AdminAccountsPage />} />
+          <Route path="profile" element={<AdminProfilePage />} />
         </Route>
 
         {/* Página 404 para cualquier ruta no definida */}

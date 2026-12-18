@@ -18,10 +18,10 @@ interface StudentNavItem {
 }
 
 const STUDENT_NAV_ITEMS: readonly StudentNavItem[] = [
-  { to: '/student', label: 'Inicio', short: 'Inicio', icon: 'target', end: true },
-  { to: '/student/courses', label: 'Cursos', short: 'Cursos', icon: 'book' },
-  { to: '/student/games', label: 'Juegos', short: 'Juegos', icon: 'spark' },
-  { to: '/student/alphabet', label: 'Abecedario LSC', short: 'ABC', icon: 'hand' },
+  { to: '/student', label: 'Inicio', short: 'Inicio', icon: 'home', end: true },
+  { to: '/student/courses', label: 'Cursos', short: 'Cursos', icon: 'graduation' },
+  { to: '/student/games', label: 'Juegos', short: 'Juegos', icon: 'gamepad' },
+  { to: '/student/alphabet', label: 'Diccionario LSC', short: 'LSC', icon: 'book' },
   { to: '/student/profile', label: 'Mi perfil', short: 'Perfil', icon: 'user' },
 ]
 
@@ -84,8 +84,10 @@ export function StudentLayout() {
               end={item.end}
               viewTransition
               className={({ isActive }) =>
-                `flex min-h-12 items-center gap-3 rounded-xl px-3 text-left text-sm font-bold ${
-                  isActive ? 'bg-blue-50 text-kin' : 'text-slate-600 hover:bg-slate-50'
+                `flex min-h-12 items-center gap-3 rounded-full px-4 text-left text-sm font-bold transition ${
+                  isActive
+                    ? 'bg-kin text-white shadow-[0_6px_18px_#0f4c8133]'
+                    : 'text-slate-700 hover:bg-slate-100'
                 }`
               }
             >
@@ -126,9 +128,17 @@ export function StudentLayout() {
               viewTransition
               className="flex min-h-11 max-w-[55%] items-center gap-2 text-left text-sm font-bold"
             >
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#def6f2] text-[#135b55]">
-                <Icon name="user" size={17} />
-              </span>
+              {user?.avatarUrl ? (
+                <img
+                  src={user.avatarUrl}
+                  alt={`Foto de ${displayName}`}
+                  className="size-9 shrink-0 rounded-full border border-slate-200 object-cover"
+                />
+              ) : (
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#def6f2] text-[#135b55]">
+                  <Icon name="user" size={17} />
+                </span>
+              )}
               <span className="truncate">{displayName}</span>
             </Link>
           </div>

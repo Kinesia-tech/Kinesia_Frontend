@@ -3,7 +3,9 @@ import type {
   AuthSession,
   LearningLevel,
   LoginCredentials,
+  ProfileUpdatePayload,
   RegisterPayload,
+  StudentPreferences,
   WorkspaceRole,
 } from '@/domain/entities/user'
 import type { AuthRepository } from '@/domain/repositories/AuthRepository'
@@ -15,6 +17,13 @@ const SESSION_KEY = 'session'
 const ACCOUNTS_KEY = 'accounts'
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+const DEFAULT_PREFERENCES: StudentPreferences = {
+  subtitlesEnabled: true,
+  videoSpeed: 1,
+  cameraConsentAccepted: true,
+  cameraConsentDate: '2026-12-17',
+}
+
 interface StoredAccount {
   id: string
   name: string
@@ -23,6 +32,11 @@ interface StoredAccount {
   role: WorkspaceRole
   level: LearningLevel
   code: string
+  avatarUrl?: string
+}
+
+function buildPreferencesKey(userId: string): string {
+  return `preferences:${userId}`
 }
 
 /**
@@ -67,6 +81,7 @@ export const localAuthRepository: AuthRepository = {
       level: matchedAccount.level,
       code: matchedAccount.code,
       isDemo: false,
+      avatarUrl: matchedAccount.avatarUrl,
     }
 
     return ok(user)
@@ -120,6 +135,42 @@ export const localAuthRepository: AuthRepository = {
   },
 
   startDemo(role: WorkspaceRole): AppUser {
+    if (role === 'teacher') {
+      return {
+        id: 'demo-teacher',
+        name: 'Mariana Torres',
+        email: 'profesor@demo.kinesia.co',
+        role,
+        level: 'advanced',
+        code: 'KIN-P284A',
+        isDemo: true,
+      }
+    }
+
+    if (role === 'institution') {
+      return {
+        id: 'demo-institution',
+        name: 'Colegio Horizonte',
+        email: 'institucion@demo.kinesia.co',
+        role,
+        level: 'advanced',
+        code: 'COL-3812',
+        isDemo: true,
+      }
+    }
+
+    if (role === 'admin') {
+      return {
+        id: 'demo-admin',
+        name: 'Administrador KINESIA',
+        email: 'admin@demo.kinesia.co',
+        role,
+        level: 'advanced',
+        code: 'ADM-0001',
+        isDemo: true,
+      }
+    }
+
     return {
       id: `demo-${role}`,
       name: 'Alex Rivera',
@@ -129,5 +180,23 @@ export const localAuthRepository: AuthRepository = {
       code: 'KIN-8492A',
       isDemo: true,
     }
+  },
+
+  updateProfile(userId: string, payload: ProfileUpdatePayload): void {
+    const accounts = readStorage<StoredAccount[]>(ACCOUNTS_KEY, [])
+    const updatedAccounts = accounts.map((account) =>
+      account.id === userId
+        ? { ...account, name: payload.name, avatarUrl: payload.avatarUrl }
+        : account,
+    )
+    writeStorage(ACCOUNTS_KEY, updatedAccounts)
+  },
+
+  getPreferences(userId: string): StudentPreferences {
+    return readStorage<StudentPreferences>(buildPreferencesKey(userId), DEFAULT_PREFERENCES)
+  },
+
+  savePreferences(userId: string, preferences: StudentPreferences): void {
+    writeStorage(buildPreferencesKey(userId), preferences)
   },
 }

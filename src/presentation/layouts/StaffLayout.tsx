@@ -19,19 +19,22 @@ interface StaffNavItem {
 
 const STAFF_NAV_BY_ROLE: Record<StaffRole, readonly StaffNavItem[]> = {
   teacher: [
-    { to: '/teacher/courses', label: 'Mis Salas/Cursos', icon: 'book' },
+    { to: '/teacher/courses', label: 'Mis Salas/Cursos', icon: 'graduation' },
     { to: '/teacher/progress', label: 'Progreso General', icon: 'target' },
     { to: '/teacher/students', label: 'Estudiantes', icon: 'community' },
+    { to: '/teacher/profile', label: 'Mi perfil', icon: 'user' },
   ],
   institution: [
-    { to: '/institution/overview', label: 'Resumen', icon: 'target' },
+    { to: '/institution/overview', label: 'Resumen', icon: 'home' },
     { to: '/institution/teachers', label: 'Profesores', icon: 'community' },
-    { to: '/institution/manage-teachers', label: 'Crear/Vincular Profesor', icon: 'user' },
+    { to: '/institution/manage-teachers', label: 'Crear/Vincular Profesor', icon: 'graduation' },
+    { to: '/institution/profile', label: 'Mi perfil', icon: 'user' },
   ],
   admin: [
-    { to: '/admin/overview', label: 'Panel Global', icon: 'target' },
+    { to: '/admin/overview', label: 'Panel Global', icon: 'home' },
     { to: '/admin/institutions', label: 'Colegios e Instituciones', icon: 'community' },
-    { to: '/admin/accounts', label: 'Cuentas y Estudiantes', icon: 'user' },
+    { to: '/admin/accounts', label: 'Cuentas y Estudiantes', icon: 'graduation' },
+    { to: '/admin/profile', label: 'Mi perfil', icon: 'user' },
   ],
 }
 
@@ -89,8 +92,10 @@ export function StaffLayout({ role }: StaffLayoutProps) {
               to={item.to}
               viewTransition
               className={({ isActive }) =>
-                `flex min-h-11 items-center gap-2 rounded-xl px-3 text-left text-sm font-bold ${
-                  isActive ? 'bg-[#eff6ff] text-kin' : 'text-slate-700 hover:bg-slate-50'
+                `flex min-h-11 items-center gap-2.5 rounded-full px-4 text-left text-sm font-bold transition ${
+                  isActive
+                    ? 'bg-kin text-white shadow-[0_6px_18px_#0f4c8133]'
+                    : 'text-slate-700 hover:bg-slate-100'
                 }`
               }
             >
