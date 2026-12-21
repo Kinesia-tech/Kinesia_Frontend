@@ -1,127 +1,93 @@
+// Estas importaciones son estáticas: el router necesita estas herramientas desde el inicio.
 import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
+import { GuestGuard } from '@/app/router/GuestGuard'
 import { RoleGuard } from '@/app/router/RoleGuard'
-import { PageLoader } from '@/presentation/components/common/PageLoader'
-import { StaffLayout } from '@/presentation/layouts/StaffLayout'
-import { StudentLayout } from '@/presentation/layouts/StudentLayout'
+import { PageLoader } from '@/shared/ui/PageLoader'
+import { StaffLayout } from '@/app/layouts/StaffLayout'
+import { StudentLayout } from '@/app/layouts/StudentLayout'
 
-// Carga perezosa (lazy loading) por página para mantener el bundle inicial ligero
+// Las páginas se cargan cuando React necesita mostrarlas, para reducir la descarga inicial.
+// import('...') es una importación dinámica: devuelve una promesa con el módulo de la página.
+// lazy transforma esa carga en un componente que podemos escribir como <LandingPage />.
+// Cada página usa export default; por eso no necesitamos adaptar la respuesta con .then().
 const LandingPage = lazy(() =>
-  import('@/presentation/pages/LandingPage').then((module) => ({ default: module.LandingPage })),
+  import('@/app/pages/LandingPage'),
 )
 const AccessPage = lazy(() =>
-  import('@/presentation/pages/AccessPage').then((module) => ({ default: module.AccessPage })),
+  import('@/features/auth/presentation/pages/AccessPage'),
 )
 const NotFoundPage = lazy(() =>
-  import('@/presentation/pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })),
+  import('@/app/pages/NotFoundPage'),
 )
 
 // Páginas del rol Estudiante
+// Aquí se define cómo cargar StudentHomePage; su archivo no se descarga en esta declaración.
 const StudentHomePage = lazy(() =>
-  import('@/presentation/pages/student/StudentHomePage').then((module) => ({
-    default: module.StudentHomePage,
-  })),
+  import('@/features/learning/presentation/pages/StudentHomePage'),
 )
 const CoursesPage = lazy(() =>
-  import('@/presentation/pages/student/CoursesPage').then((module) => ({
-    default: module.CoursesPage,
-  })),
+  import('@/features/learning/presentation/pages/CoursesPage'),
 )
 const CourseDetailPage = lazy(() =>
-  import('@/presentation/pages/student/CourseDetailPage').then((module) => ({
-    default: module.CourseDetailPage,
-  })),
+  import('@/features/learning/presentation/pages/CourseDetailPage'),
 )
-const AlphabetPage = lazy(() =>
-  import('@/presentation/pages/student/AlphabetPage').then((module) => ({
-    default: module.AlphabetPage,
-  })),
+const DictionaryPage = lazy(() =>
+  import('@/features/learning/presentation/pages/DictionaryPage'),
 )
 const GamesPage = lazy(() =>
-  import('@/presentation/pages/student/GamesPage').then((module) => ({
-    default: module.GamesPage,
-  })),
+  import('@/features/learning/presentation/pages/GamesPage'),
 )
 const GamePlayPage = lazy(() =>
-  import('@/presentation/pages/student/GamePlayPage').then((module) => ({
-    default: module.GamePlayPage,
-  })),
+  import('@/features/learning/presentation/pages/GamePlayPage'),
 )
 const CameraPracticePage = lazy(() =>
-  import('@/presentation/pages/student/CameraPracticePage').then((module) => ({
-    default: module.CameraPracticePage,
-  })),
+  import('@/features/learning/presentation/pages/CameraPracticePage'),
 )
-const ProfilePage = lazy(() =>
-  import('@/presentation/pages/student/ProfilePage').then((module) => ({
-    default: module.ProfilePage,
-  })),
+const StudentProfilePage = lazy(() =>
+  import('@/features/auth/presentation/pages/StudentProfilePage'),
 )
 
 // Páginas del rol Profesor
 const TeacherCoursesPage = lazy(() =>
-  import('@/presentation/pages/staff/TeacherCoursesPage').then((module) => ({
-    default: module.TeacherCoursesPage,
-  })),
+  import('@/features/staff/presentation/pages/TeacherCoursesPage'),
 )
 const TeacherProgressPage = lazy(() =>
-  import('@/presentation/pages/staff/TeacherProgressPage').then((module) => ({
-    default: module.TeacherProgressPage,
-  })),
+  import('@/features/staff/presentation/pages/TeacherProgressPage'),
 )
 const TeacherStudentsPage = lazy(() =>
-  import('@/presentation/pages/staff/TeacherStudentsPage').then((module) => ({
-    default: module.TeacherStudentsPage,
-  })),
+  import('@/features/staff/presentation/pages/TeacherStudentsPage'),
 )
 const TeacherProfilePage = lazy(() =>
-  import('@/presentation/pages/staff/TeacherProfilePage').then((module) => ({
-    default: module.TeacherProfilePage,
-  })),
+  import('@/features/auth/presentation/pages/TeacherProfilePage'),
 )
 
 // Páginas del rol Institución
 const InstitutionOverviewPage = lazy(() =>
-  import('@/presentation/pages/staff/InstitutionOverviewPage').then((module) => ({
-    default: module.InstitutionOverviewPage,
-  })),
+  import('@/features/staff/presentation/pages/InstitutionOverviewPage'),
 )
 const InstitutionTeachersPage = lazy(() =>
-  import('@/presentation/pages/staff/InstitutionTeachersPage').then((module) => ({
-    default: module.InstitutionTeachersPage,
-  })),
+  import('@/features/staff/presentation/pages/InstitutionTeachersPage'),
 )
 const InstitutionManageTeachersPage = lazy(() =>
-  import('@/presentation/pages/staff/InstitutionManageTeachersPage').then((module) => ({
-    default: module.InstitutionManageTeachersPage,
-  })),
+  import('@/features/staff/presentation/pages/InstitutionManageTeachersPage'),
 )
 const InstitutionProfilePage = lazy(() =>
-  import('@/presentation/pages/staff/InstitutionProfilePage').then((module) => ({
-    default: module.InstitutionProfilePage,
-  })),
+  import('@/features/auth/presentation/pages/InstitutionProfilePage'),
 )
 
 // Páginas del rol Administrador global
 const AdminOverviewPage = lazy(() =>
-  import('@/presentation/pages/staff/AdminOverviewPage').then((module) => ({
-    default: module.AdminOverviewPage,
-  })),
+  import('@/features/staff/presentation/pages/AdminOverviewPage'),
 )
 const AdminInstitutionsPage = lazy(() =>
-  import('@/presentation/pages/staff/AdminInstitutionsPage').then((module) => ({
-    default: module.AdminInstitutionsPage,
-  })),
+  import('@/features/staff/presentation/pages/AdminInstitutionsPage'),
 )
 const AdminAccountsPage = lazy(() =>
-  import('@/presentation/pages/staff/AdminAccountsPage').then((module) => ({
-    default: module.AdminAccountsPage,
-  })),
+  import('@/features/staff/presentation/pages/AdminAccountsPage'),
 )
 const AdminProfilePage = lazy(() =>
-  import('@/presentation/pages/staff/AdminProfilePage').then((module) => ({
-    default: module.AdminProfilePage,
-  })),
+  import('@/features/auth/presentation/pages/AdminProfilePage'),
 )
 
 /**
@@ -130,12 +96,16 @@ const AdminProfilePage = lazy(() =>
 export function AppRouter() {
   return (
     <Suspense fallback={<PageLoader />}>
+      {/* Suspense muestra PageLoader mientras se resuelve la carga de una página lazy. */}
       <Routes>
         {/* Rutas públicas */}
         <Route path="/" element={<LandingPage />} />
-        <Route path="/login" element={<AccessPage initialMode="login" />} />
-        <Route path="/register" element={<AccessPage initialMode="register" />} />
-        <Route path="/demo" element={<AccessPage initialMode="login" initialPreview />} />
+        {/* Este padre no añade una URL: aplica GuestGuard a las tres rutas hijas. */}
+        <Route element={<GuestGuard />}>
+          <Route path="/login" element={<AccessPage initialMode="login" />} />
+          <Route path="/register" element={<AccessPage initialMode="register" />} />
+          <Route path="/demo" element={<AccessPage initialMode="login" initialPreview />} />
+        </Route>
 
         {/* Espacio Estudiante */}
         <Route
@@ -148,13 +118,14 @@ export function AppRouter() {
         >
           <Route index element={<StudentHomePage />} />
           <Route path="courses" element={<CoursesPage />} />
+          {/* :courseId es un dato variable de la URL; el hook del detalle lo lee con useParams. */}
           <Route path="courses/:courseId" element={<CourseDetailPage />} />
           <Route path="games" element={<GamesPage />} />
           <Route path="games/:gameId" element={<GamePlayPage />} />
-          <Route path="alphabet" element={<AlphabetPage />} />
+          <Route path="alphabet" element={<DictionaryPage />} />
           <Route path="camera" element={<CameraPracticePage />} />
           <Route path="camera/:letter" element={<CameraPracticePage />} />
-          <Route path="profile" element={<ProfilePage />} />
+          <Route path="profile" element={<StudentProfilePage />} />
         </Route>
 
         {/* Espacio Profesor */}
@@ -166,6 +137,7 @@ export function AppRouter() {
             </RoleGuard>
           }
         >
+          {/* index se usa al visitar /teacher sin una ruta hija. replace sustituye esa URL. */}
           <Route index element={<Navigate to="/teacher/courses" replace />} />
           <Route path="courses" element={<TeacherCoursesPage />} />
           <Route path="progress" element={<TeacherProgressPage />} />

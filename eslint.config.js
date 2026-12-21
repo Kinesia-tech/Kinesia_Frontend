@@ -4,6 +4,8 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 
+// ESLint revisa errores y convenciones sin ejecutar la aplicación.
+// Las reglas por carpeta también comprueban que las capas respeten sus dependencias.
 export default tseslint.config(
   { ignores: ['dist', 'coverage'] },
   {
@@ -25,95 +27,75 @@ export default tseslint.config(
       ],
     },
   },
-  // Layered Architecture boundary rules
+  // Las dependencias avanzan hacia dominio y shared, nunca hacia las vistas.
   {
-    files: ['src/domain/**/*.{ts,tsx}'],
+    files: ['src/features/*/domain/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          paths: [
-            {
-              name: 'react',
-              message: 'La capa domain debe ser TypeScript puro sin dependencia de React.',
-            },
-            {
-              name: 'react-dom',
-              message: 'La capa domain debe ser TypeScript puro sin dependencia de React DOM.',
-            },
+      'no-restricted-imports': ['error', {
+        patterns: [{
+          group: [
+            'react', 'react/*', 'react-dom', 'react-dom/*', 'react-router', 'axios',
+            '@/app/**', '@/features/*/application/**', '@/features/*/infrastructure/**',
+            '@/features/*/presentation/**', '@/shared/ui/**', '@/shared/hooks/**',
+            '@/shared/http/**', '@/shared/storage/**', '@/shared/config/**',
+            './**', '../**',
           ],
-          patterns: [
-            {
-              group: ['@/presentation/*', '@/application/*', '@/infrastructure/*', '@/app/*'],
-              message: 'La capa domain solo puede depender de domain y shared.',
-            },
-          ],
-        },
-      ],
+          message: 'Dominio contiene tipos y reglas puras. Usa imports con @/ y evita UI, estado e infraestructura.',
+        }],
+      }],
     },
   },
   {
-    files: ['src/application/**/*.{ts,tsx}'],
+    files: ['src/features/*/application/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              group: ['@/presentation/*', '@/infrastructure/*', '@/app/*'],
-              message: 'La capa application solo puede depender de application, domain y shared.',
-            },
+      'no-restricted-imports': ['error', {
+        patterns: [{
+          group: [
+            '@/app/**', '@/features/*/presentation/**', '@/features/*/infrastructure/**',
+            '@/shared/ui/**', '@/shared/http/**', '@/shared/storage/**', './**', '../**',
           ],
-        },
-      ],
+          message: 'Aplicaci?n depende de contratos de dominio; los repositorios se inyectan desde app.',
+        }],
+      }],
     },
   },
   {
-    files: ['src/infrastructure/**/*.{ts,tsx}'],
+    files: ['src/features/*/infrastructure/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              group: ['@/presentation/*', '@/application/*', '@/app/*'],
-              message: 'La capa infrastructure solo puede depender de infrastructure, domain y shared.',
-            },
+      'no-restricted-imports': ['error', {
+        patterns: [{
+          group: [
+            '@/app/**', '@/features/*/application/**', '@/features/*/presentation/**',
+            '@/shared/ui/**', '@/shared/hooks/**', './**', '../**',
           ],
-        },
-      ],
+          message: 'Infraestructura implementa los contratos del dominio y utiliza adaptadores de shared.',
+        }],
+      }],
     },
   },
   {
-    files: ['src/presentation/**/*.{ts,tsx}'],
+    files: ['src/features/*/presentation/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              group: ['@/infrastructure/*', '@/app/*'],
-              message: 'La capa presentation no debe importar directamente desde infrastructure ni app.',
-            },
+      'no-restricted-imports': ['error', {
+        patterns: [{
+          group: [
+            '@/app/**', '@/features/*/infrastructure/**',
+            '@/shared/http/**', '@/shared/storage/**', './**', '../**',
           ],
-        },
-      ],
+          message: 'Las vistas y sus hooks usan la aplicaci?n; no acceden directamente a HTTP o almacenamiento.',
+        }],
+      }],
     },
   },
   {
     files: ['src/shared/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              group: ['@/presentation/*', '@/application/*', '@/domain/*', '@/infrastructure/*', '@/app/*'],
-              message: 'La capa shared no debe depender de otras capas de la aplicación.',
-            },
-          ],
-        },
-      ],
+      'no-restricted-imports': ['error', {
+        patterns: [{
+          group: ['@/app/**', '@/features/**', './**', '../**'],
+          message: 'Shared es reutilizable y no depende de ninguna feature. Usa imports con @/.',
+        }],
+      }],
     },
   },
 )

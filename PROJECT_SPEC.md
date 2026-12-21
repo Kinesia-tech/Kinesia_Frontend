@@ -21,7 +21,7 @@
 | Tipo de app | **SPA (Single Page Application)** | Navegación cliente sin recarga completa |
 | UI | React (estándar TSX/JSX) | `^19.0.0` |
 | Routing SPA | React Router | `^7.x` (lazy loading + layouts + guards) |
-| Cliente HTTP | Axios | `^1.x` (`src/infrastructure/http/httpClient.ts`) |
+| Cliente HTTP | Axios | `^1.x` (`src/shared/http/httpClient.ts`) |
 | Lenguaje | TypeScript | `~5.8.0` |
 | Build / Dev | Vite | `^6.2.0` |
 | Estilos | Tailwind CSS (`@tailwindcss/vite`) | `^4.0.0` |
@@ -66,7 +66,7 @@
 
 ## 5. Sistema de Diseño (Tailwind CSS v4)
 
-Definido en `src/app/styles/index.css` y `src/presentation/components/ui/styles.ts`:
+Definido en `src/app/styles/index.css` y `src/shared/ui/styles.ts`:
 - **Tipografía:** `Plus Jakarta Sans` (`400`, `500`, `600`, `700`, `800`).
 - **Tokens de marca (`@theme`):**
   - `--color-kin: #0f4c81` (azul principal)
@@ -80,17 +80,18 @@ Definido en `src/app/styles/index.css` y `src/presentation/components/ui/styles.
 
 ---
 
-## 6. Arquitectura y Rutas — Layered Architecture
+## 6. Arquitectura por features y capas
 
-Patrón adoptado: **Layered Architecture (Arquitectura por Capas)** con alias `@/*` → `src/*` (importaciones directas, sin barrel files) y **reglas de frontera en ESLint** (`eslint.config.js`).
+La estructura vigente se describe en [ARCHITECTURE.md](ARCHITECTURE.md).
 
-### Flujo de dependencias permitido
-- **`app`** *(Composition Root)*: ensambla providers (inyección de repositorios), router y estilos globales; puede importar de cualquier capa.
-- **`presentation`** *(UI)*: páginas, layouts, componentes y hooks de vista → solo depende de `presentation`, `application`, `domain` y `shared`. **Nunca** importa de `infrastructure` ni `app`.
-- **`application`** *(Casos de uso y estado)*: contextos y providers (`AuthProvider`, `ProgressProvider`, `StaffProvider`) → solo depende de `application`, `domain` y `shared`.
-- **`domain`** *(Núcleo de negocio)*: entidades (`user`, `course`, `staffRecord`), contratos de repositorios, servicios puros (`progressCalculator`) y errores → **TypeScript puro** (sin React ni DOM).
-- **`infrastructure`** *(I/O externo)*: cliente HTTP **Axios** (`httpClient.ts`), adaptador `localStorage` versionado y repositorios locales listos para conectar a NestJS → solo depende de `infrastructure`, `domain` y `shared`.
-- **`shared`** *(Utilidades transversales)*: `env.ts`, `result.ts`, `cn.ts` → sin dependencias hacia capas superiores.
+- `app`: composición de providers, repositorios, rutas, layouts y páginas públicas.
+- `features/auth`: autenticación y perfiles de cuenta de todos los roles.
+- `features/learning`: cursos, progreso, diccionario, juegos y cámara.
+- `features/staff`: gestión de instituciones, docentes y estudiantes.
+- Cada feature separa `domain`, `application`, `infrastructure` y `presentation`.
+- `presentation/hooks` prepara datos y acciones; `pages` y `components` componen la interfaz.
+- `shared`: UI, hooks visuales, tipos y adaptadores reutilizables sin dependencias hacia las features.
+- ESLint comprueba las fronteras. El dominio no importa React, UI, rutas ni adaptadores.
 
 ### Mapa de rutas SPA (`src/app/router/AppRouter.tsx`)
 
@@ -130,8 +131,8 @@ Patrón adoptado: **Layered Architecture (Arquitectura por Capas)** con alias `@
 ---
 
 ## 7. Integración con Backend NestJS (`VITE_API_URL`)
-- Cliente HTTP configurado con **Axios** en `src/infrastructure/http/httpClient.ts` (`createAxiosInstance`, `createHttpClient`, `httpClient`, `HttpError`) con `baseURL = env.apiUrl` e interceptor preparado para token JWT.
-- *(Pendiente: conectar los repositorios de `src/infrastructure/repositories/` a los endpoints reales de NestJS cuando estén definidos.)*
+- Cliente HTTP configurado con **Axios** en `src/shared/http/httpClient.ts` (`createAxiosInstance`, `createHttpClient`, `httpClient`, `HttpError`) con `baseURL = env.apiUrl` e interceptor preparado para token JWT.
+- *(Pendiente: conectar los repositorios de `src/features/<feature>/infrastructure/repositories/` a los endpoints reales de NestJS cuando estén definidos.)*
 
 ---
 
@@ -147,18 +148,18 @@ Patrón adoptado: **Layered Architecture (Arquitectura por Capas)** con alias `@
 - Definición del enfoque con **React estándar**, perfil de código claro/diciente/comentado (código en inglés, comentarios y UI en español) y plataforma **SPA**.
 - Reestructuración del repositorio en **Layered Architecture** (`app`, `presentation`, `application`, `domain`, `infrastructure`, `shared`, `test`) con alias `@/*` y reglas de frontera en `eslint.config.js`.
 - Instalación de **`react-router` v7** y **`axios`** (consultando documentación oficial vía Context7 MCP).
-- Migración del cliente HTTP (`src/infrastructure/http/httpClient.ts`) a **Axios** preparado para el backend en **NestJS**.
+- Migración del cliente HTTP (`src/shared/http/httpClient.ts`) a **Axios** preparado para el backend en **NestJS**.
 - Copia de assets oficiales de Figma (`public/kinesia/*.webp` y `public/favicon.svg`) y configuración de tokens Tailwind CSS v4 en `src/app/styles/index.css`.
 - Implementación fiel 1:1 de todas las pantallas de Figma distribuidas en **Layered Architecture** y conectadas con rutas SPA reales (públicas, Estudiante, Profesor, Institución, Administrador global y 404).
 - Rediseño del modal de bienvenida (`WelcomeDialog.tsx`) sin caja ni fondo detrás del oso, usando el GIF Full HD transparente (`public/kinesia/kino-welcome.gif`) ocupando ~90% de pantalla y título «Bienvenido a KINESIA».
 
 ### 2026-12-18
-- Rediseño de **Mi perfil (Estudiante / Independiente)** en `src/presentation/pages/student/ProfilePage.tsx` con 3 bloques verticales limpios:
+- Rediseño de **Mi perfil (Estudiante / Independiente)** en `src/features/auth/presentation/pages/StudentProfilePage.tsx` con 3 bloques verticales limpios:
   1. **Identidad y vinculación:** avatar, nombre visible, estado (`Independiente` / `Vinculado`), botón **Editar perfil** (modal `EditProfileDialog.tsx` con foto, **Nombre** y **Apellido** por separado), código de estudiante con botón copiar y explicación, institución/profesor/clases actuales y salida de clase con confirmación.
   2. **Resumen de progreso ligero:** porcentaje general y avance por nivel (`Básico`, `Intermedio`, `Avanzado`, ~100 palabras), señas practicadas, racha y último juego realizado.
   3. **Acciones de cuenta:** solicitud de eliminación de cuenta/datos en modal (`AccountDeletionDialog.tsx`) y botón **Cerrar sesión** visible solo cuando la barra lateral está oculta (`lg:hidden`).
 - Traslado de **Términos y Condiciones** y **Política de Privacidad** (`LegalInfoDialog.tsx`) al footer de `LandingPage.tsx`.
-- Rediseño de **Juegos didácticos** (`src/presentation/pages/student/GamesPage.tsx`) con banner destacado *Reto diario con Kino* (`¡Hoy toca la letra K!`) y tarjetas interactivas para los 4 juegos (*Memoria LSC*, *Adivina la seña*, *Deletreo rápido* e *Imita el modelo*) con íconos temáticos y duración (sin sistema de XP).
+- Rediseño de **Juegos didácticos** (`src/features/learning/presentation/pages/GamesPage.tsx`) con banner destacado *Reto diario con Kino* (`¡Hoy toca la letra K!`) y tarjetas interactivas para los 4 juegos (*Memoria LSC*, *Adivina la seña*, *Deletreo rápido* e *Imita el modelo*) con íconos temáticos y duración (sin sistema de XP).
 - Actualización de íconos coherentes y estado activo tipo píldora azul en la navegación de `StudentLayout.tsx` (`home`, `graduation`, `gamepad`, `book`, `user`).
 - Reconstrucción interactiva de los 3 minijuegos en `src/presentation/components/games/` con ilustraciones vectoriales de señas (`SignHandSvg.tsx`), cabecera común con temporizador y botón cerrar (`GameArenaHeader.tsx`):
   - **Memoria LSC** (`MemoryGameView.tsx`): tablero 4×3 de 6 parejas (señas + letras/expresiones), cartas azul/menta y contador de parejas e intentos.
@@ -168,3 +169,11 @@ Patrón adoptado: **Layered Architecture (Arquitectura por Capas)** con alias `@
 - Creación de **Mi perfil para el rol Profesor** (`/teacher/profile`, `TeacherProfilePage.tsx`) con identidad y código docente (`KIN-P284A`), vinculación/desvinculación institucional (`unlinkTeacherFromSchool`), resumen de salas y estudiantes, modales de edición (`EditProfileDialog`) y eliminación (`AccountDeletionDialog`), y actualización de `StaffLayout.tsx` con píldora azul activa e íconos coherentes.
 - Creación de **Mi perfil para el rol Institución** (`/institution/profile`, `InstitutionProfilePage.tsx`) con código institucional (`COL-3812`), nombre oficial del colegio bloqueado (solo lectura, con modal `EditInstitutionProfileDialog.tsx` que permite cambiar solo la foto/logo), resumen institucional y acciones de cuenta.
 - Creación de **Mi perfil para el rol Administrador global** (`/admin/profile`, `AdminProfilePage.tsx`) con identidad editable (foto, nombre y apellido en `EditProfileDialog`), sin código de vinculación, resumen rápido de plataforma y cuenta administrativa protegida sin autoeliminación.
+
+### 2026-12-21 — Organización por features y separación de vistas
+- Migración a `auth`, `learning` y `staff`, con capas dentro de cada feature.
+- Extracción de estado y acciones de páginas, formularios, juegos y cámara a hooks de presentación.
+- Separación de identidad y resumen de perfiles en componentes con props explícitas; acciones de cuenta reutilizables.
+- Nombres consistentes: `StudentProfilePage`, `DictionaryPage` y resúmenes de actividad por rol.
+- Separación de tipos visuales, rutas y metadatos de UI del dominio.
+- Actualización de las reglas ESLint y ampliación de las pruebas de interacción.

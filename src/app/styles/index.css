@@ -1,7 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 
-/* Tokens oficiales del sistema de diseño KINESIA (Tailwind CSS v4) */
+/*
+ * Un token da un nombre al color o a la tipografía para reutilizarlos sin repetir valores.
+ * @theme permite que Tailwind genere utilidades como bg-kin y font-sans con estos valores.
+ */
 @theme {
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
   --color-kin: #0f4c81;
@@ -50,6 +53,7 @@
   --success: #397158;
 }
 
+/* Las reglas base establecen valores comunes; las clases de cada componente completan su diseño. */
 @layer base {
   * {
     box-sizing: border-box;
