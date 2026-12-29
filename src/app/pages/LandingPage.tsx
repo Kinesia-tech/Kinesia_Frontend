@@ -1,20 +1,15 @@
-import { useState } from 'react'
-import { Link } from 'react-router'
-import type { BadgeTone, IconName } from '@/shared/ui/types'
-import {
-  LegalInfoDialog,
-  type LegalDocumentType,
-} from '@/shared/ui/LegalInfoDialog'
-import { BrandLogo } from '@/shared/ui/BrandLogo'
-import { Icon } from '@/shared/ui/Icon'
-import { KinoIllustration } from '@/shared/ui/KinoIllustration'
-import { Pill } from '@/shared/ui/Pill'
+import { Link } from "react-router"
+import type { BadgeTone, IconName } from "@/shared/ui/types"
+import { BrandLogo } from "@/shared/ui/BrandLogo"
+import { Icon } from "@/shared/ui/Icon"
+import { KinoIllustration } from "@/shared/ui/KinoIllustration"
+import { Pill } from "@/shared/ui/Pill"
 import {
   CARD_CLASS,
   PAGE_WRAP_CLASS,
   PRIMARY_BUTTON_CLASS,
   SECONDARY_BUTTON_CLASS,
-} from '@/shared/ui/styles'
+} from "@/shared/ui/styles"
 
 interface FeatureItem {
   icon: IconName
@@ -27,28 +22,28 @@ interface FeatureItem {
 
 const FEATURES: readonly FeatureItem[] = [
   {
-    icon: 'book',
-    title: 'Cursos estructurados',
-    tag: 'Sin presiones',
-    text: 'Empieza con saludos, explora el alfabeto y avanza a tu ritmo.',
-    color: 'bg-[#e8f2fc] text-kin',
-    tone: 'blue',
+    icon: "book",
+    title: "Cursos estructurados",
+    tag: "Sin presiones",
+    text: "Empieza con saludos, explora el alfabeto y avanza a tu ritmo.",
+    color: "bg-[#e8f2fc] text-kin",
+    tone: "blue",
   },
   {
-    icon: 'spark',
-    title: 'Juegos interactivos',
-    tag: 'Aprende jugando',
-    text: 'Ejercita la memoria visual, el reconocimiento y el deletreo.',
-    color: 'bg-[#e2f7f3] text-[#116b62]',
-    tone: 'mint',
+    icon: "spark",
+    title: "Juegos interactivos",
+    tag: "Aprende jugando",
+    text: "Ejercita la memoria visual, el reconocimiento y el deletreo.",
+    color: "bg-[#e2f7f3] text-[#116b62]",
+    tone: "mint",
   },
   {
-    icon: 'camera',
-    title: 'Práctica con cámara',
-    tag: 'Guía visual con IA',
-    text: 'Encuadra tus manos y ensaya con una guía visual. La retroalimentación de IA es una demostración.',
-    color: 'bg-[#eff6ff] text-kin',
-    tone: 'blue',
+    icon: "camera",
+    title: "Práctica con cámara",
+    tag: "Próximamente",
+    text: "La práctica con IA estará disponible cuando exista un modelo validado. Mientras tanto, puedes avanzar con los juegos disponibles.",
+    color: "bg-[#eff6ff] text-kin",
+    tone: "blue",
   },
 ]
 
@@ -60,19 +55,19 @@ interface AudienceItem {
 
 const AUDIENCES: readonly AudienceItem[] = [
   {
-    icon: 'spark',
-    title: 'Niños y jóvenes',
-    text: 'Desarrollan inteligencia emocional, empatía temprana y respeto por la diversidad mientras aprenden jugando con Kino.',
+    icon: "spark",
+    title: "Niños y jóvenes",
+    text: "Desarrollan inteligencia emocional, empatía temprana y respeto por la diversidad mientras aprenden jugando con Kino.",
   },
   {
-    icon: 'hand',
-    title: 'Adultos y familias',
-    text: 'Crean entornos afectivos seguros donde cada persona puede expresar sus emociones y sentirse realmente escuchada.',
+    icon: "hand",
+    title: "Adultos y familias",
+    text: "Crean entornos afectivos seguros donde cada persona puede expresar sus emociones y sentirse realmente escuchada.",
   },
   {
-    icon: 'community',
-    title: 'Colegios y comunidades',
-    text: 'Fortalecen la convivencia y el sentido de pertenencia, transformando el aula en un espacio libre de aislamiento.',
+    icon: "community",
+    title: "Colegios y comunidades",
+    text: "Fortalecen la convivencia y el sentido de pertenencia, transformando el aula en un espacio libre de aislamiento.",
   },
 ]
 
@@ -80,8 +75,6 @@ const AUDIENCES: readonly AudienceItem[] = [
  * Portada pública de KINESIA fiel al diseño exportado de Figma.
  */
 export default function LandingPage() {
-  const [legalDialog, setLegalDialog] = useState<LegalDocumentType | null>(null)
-
   return (
     <div className="min-h-screen bg-white font-sans text-slate-800">
       <a href="#main-content" className="skip-link">
@@ -90,7 +83,9 @@ export default function LandingPage() {
 
       {/* Encabezado público */}
       <header className="border-b border-slate-100">
-        <div className={`${PAGE_WRAP_CLASS} flex min-h-[76px] items-center justify-between gap-3`}>
+        <div
+          className={`${PAGE_WRAP_CLASS} flex min-h-[76px] items-center justify-between gap-3`}
+        >
           <a href="#inicio" aria-label="KINESIA, inicio">
             <BrandLogo />
           </a>
@@ -126,18 +121,24 @@ export default function LandingPage() {
             </Pill>
 
             <h1 className="mt-5 max-w-[540px] text-balance text-[clamp(1.85rem,3.4vw,3rem)] font-extrabold leading-[1.15] tracking-[-0.045em] text-[#0F172A] lg:text-[clamp(2.75rem,3.4vw,3rem)]">
-              Detrás de cada seña hay una{' '}
-              <span className="text-[#0F4C81]">emoción esperando ser comprendida.</span>
+              Detrás de cada seña hay una{" "}
+              <span className="text-[#0F4C81]">
+                emoción esperando ser comprendida.
+              </span>
             </h1>
 
             <p className="mt-5 max-w-[540px] text-base leading-relaxed text-slate-600 sm:text-lg">
-              El lenguaje no solo comunica ideas: construye vínculos, calma la distancia y genera
-              pertenencia. Niños y adultos aprendiendo Lengua de Señas Colombiana de forma práctica
-              y visual junto a Kino.
+              El lenguaje no solo comunica ideas: construye vínculos, calma la
+              distancia y genera pertenencia. Niños y adultos aprendiendo Lengua
+              de Señas Colombiana de forma práctica y visual junto a Kino.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link to="/register" viewTransition className={`${PRIMARY_BUTTON_CLASS} px-5`}>
+              <Link
+                to="/register"
+                viewTransition
+                className={`${PRIMARY_BUTTON_CLASS} px-5`}
+              >
                 Empieza a conectar gratis <Icon name="arrow" size={18} />
               </Link>
               <a className={SECONDARY_BUTTON_CLASS} href="#metodo">
@@ -162,7 +163,14 @@ export default function LandingPage() {
               aria-hidden="true"
             >
               <circle cx="264" cy="250" r="185" fill="#dfedfd" />
-              <circle cx="264" cy="250" r="211" fill="none" stroke="#c8e1f6" strokeDasharray="5 9" />
+              <circle
+                cx="264"
+                cy="250"
+                r="211"
+                fill="none"
+                stroke="#c8e1f6"
+                strokeDasharray="5 9"
+              />
               <circle cx="90" cy="135" r="7" fill="#2ec4b6" />
               <path
                 d="M418 133v23m-12-12h24"
@@ -208,8 +216,13 @@ export default function LandingPage() {
         >
           <div className={PAGE_WRAP_CLASS}>
             <div className="mb-8">
-              <p className="text-sm font-extrabold text-kin">EL MÉTODO KINESIA</p>
-              <h2 id="metodo-title" className="mt-2 text-3xl font-extrabold tracking-tight">
+              <p className="text-sm font-extrabold text-kin">
+                EL MÉTODO KINESIA
+              </p>
+              <h2
+                id="metodo-title"
+                className="mt-2 text-3xl font-extrabold tracking-tight"
+              >
                 Tres formas de aprender
               </h2>
             </div>
@@ -221,13 +234,19 @@ export default function LandingPage() {
                   className={`${CARD_CLASS} p-6 shadow-[0_8px_24px_#0f4c810a] sm:p-7`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className={`grid size-11 place-items-center rounded-xl ${feature.color}`}>
+                    <span
+                      className={`grid size-11 place-items-center rounded-xl ${feature.color}`}
+                    >
                       <Icon name={feature.icon} />
                     </span>
                     <Pill tone={feature.tone}>{feature.tag}</Pill>
                   </div>
-                  <h3 className="mt-5 text-lg font-extrabold">{feature.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{feature.text}</p>
+                  <h3 className="mt-5 text-lg font-extrabold">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {feature.text}
+                  </p>
                 </article>
               ))}
             </div>
@@ -240,7 +259,9 @@ export default function LandingPage() {
           aria-labelledby="experiencias-title"
           className={`${PAGE_WRAP_CLASS} scroll-mt-6 py-14 sm:py-18`}
         >
-          <p className="text-sm font-extrabold text-kin">APRENDER TAMBIÉN ES INCLUIR</p>
+          <p className="text-sm font-extrabold text-kin">
+            APRENDER TAMBIÉN ES INCLUIR
+          </p>
           <h2
             id="experiencias-title"
             className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl"
@@ -250,13 +271,20 @@ export default function LandingPage() {
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {AUDIENCES.map((item) => (
-              <article key={item.title} className={`${CARD_CLASS} flex items-start gap-4 p-5 sm:p-6`}>
+              <article
+                key={item.title}
+                className={`${CARD_CLASS} flex items-start gap-4 p-5 sm:p-6`}
+              >
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#eff6ff] text-kin">
                   <Icon name={item.icon} />
                 </span>
                 <div>
-                  <h3 className="font-extrabold text-slate-800">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.text}</p>
+                  <h3 className="font-extrabold text-slate-800">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {item.text}
+                  </p>
                 </div>
               </article>
             ))}
@@ -273,7 +301,8 @@ export default function LandingPage() {
                 id="cierre-title"
                 className="max-w-[690px] text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
               >
-                Nadie debería sentir el silencio de no ser comprendido. ¿Das el primer paso hoy?
+                Nadie debería sentir el silencio de no ser comprendido. ¿Das el
+                primer paso hoy?
               </h2>
               <Link
                 to="/register"
@@ -294,11 +323,14 @@ export default function LandingPage() {
 
       {/* Pie de página */}
       <footer className="bg-[#102d49] text-white">
-        <div className={`${PAGE_WRAP_CLASS} grid gap-8 py-10 sm:grid-cols-[1.5fr_1fr_1fr]`}>
+        <div
+          className={`${PAGE_WRAP_CLASS} grid gap-8 py-10 sm:grid-cols-[1.5fr_1fr_1fr]`}
+        >
           <div>
             <BrandLogo light />
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-200">
-              Abrimos más formas de conversar con respeto por la comunidad sorda colombiana.
+              Abrimos más formas de conversar con respeto por la comunidad sorda
+              colombiana.
             </p>
           </div>
 
@@ -311,11 +343,11 @@ export default function LandingPage() {
               Cómo funciona
             </a>
             <Link
-              to="/demo"
+              to="/login"
               viewTransition
               className="flex min-h-11 items-center text-left text-sm text-slate-200 hover:underline"
             >
-              Ver experiencias por rol
+              Entrar a mi espacio
             </Link>
           </div>
 
@@ -344,28 +376,22 @@ export default function LandingPage() {
           >
             <span>KINESIA · Lengua de Señas Colombiana</span>
             <div className="flex flex-wrap items-center gap-5">
-              <button
-                type="button"
+              <Link
+                to="/terminos"
                 className="text-sm text-slate-200 underline-offset-4 hover:text-white hover:underline"
-                onClick={() => setLegalDialog('terms')}
               >
                 Términos y Condiciones
-              </button>
-              <button
-                type="button"
+              </Link>
+              <Link
+                to="/privacidad"
                 className="text-sm text-slate-200 underline-offset-4 hover:text-white hover:underline"
-                onClick={() => setLegalDialog('privacy')}
               >
                 Política de Privacidad
-              </button>
+              </Link>
             </div>
           </div>
         </div>
       </footer>
-
-      {legalDialog ? (
-        <LegalInfoDialog documentType={legalDialog} onClose={() => setLegalDialog(null)} />
-      ) : null}
     </div>
   )
 }

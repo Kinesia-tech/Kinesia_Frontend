@@ -1,19 +1,32 @@
-import { BrowserRouter } from 'react-router'
-import { AppProviders } from '@/app/providers/AppProviders'
-import { AppRouter } from '@/app/router/AppRouter'
+import { BrowserRouter, Route, Routes } from "react-router"
+import LandingPage from "@/app/pages/LandingPage"
+import { PublicLegalPage } from "@/features/workspace/presentation/PublicLegalPage"
+import { WorkspaceApp } from "@/features/workspace/presentation/WorkspaceApp"
+import { configureGateway } from "@/features/workspace/application/gateway"
+import * as liveGateway from "@/features/workspace/infrastructure/api"
+
+configureGateway(liveGateway)
 
 /**
  * Componente raíz de la SPA KINESIA.
  */
 export function App() {
   // BrowserRouter permite navegar por URL sin recargar el documento con cada enlace interno.
-  // Los providers envuelven al router para que las páginas y los guards compartan la misma sesión.
   return (
     <BrowserRouter>
-      <AppProviders>
-        <AppRouter />
-      </AppProviders>
+      <AppRoutes />
     </BrowserRouter>
+  )
+}
+
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/privacidad" element={<PublicLegalPage />} />
+      <Route path="/terminos" element={<PublicLegalPage />} />
+      <Route path="*" element={<WorkspaceApp />} />
+    </Routes>
   )
 }
 
