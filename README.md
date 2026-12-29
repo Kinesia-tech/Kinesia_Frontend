@@ -2,6 +2,10 @@
 
 Frontend construido con **React**, **TypeScript**, **Vite** y **Tailwind CSS**, configurado con **GitHub Actions (CI/CD)** y despliegue en **AWS Amplify Hosting**.
 
+## Arquitectura
+
+Organización por features (`auth`, `learning`, `staff`) y capas. Consulta [ARCHITECTURE.md](ARCHITECTURE.md) para ubicar componentes, hooks y repositorios.
+
 ## Desarrollo local
 
 ```bash
@@ -34,6 +38,6 @@ npm run dev
 **Variables (opcionales):**
 
 - `AMPLIFY_BRANCH` — Rama en Amplify (por defecto `main`)
-- `VITE_API_URL` — URL pública del backend FastAPI
+- `VITE_API_URL` — URL pública del backend NestJS
 
 > **Tip:** En la consola de AWS Amplify, desactiva el *Auto-build* de la rama `main` si deseas que el despliegue solo ocurra cuando pasen todas las pruebas del CI en GitHub Actions.
